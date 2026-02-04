@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Shop | Premium Inventory</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Prompt:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .star-rating {
+            direction: rtl;
+            display: inline-block;
+        }
+
+        .star-rating input {
+            display: none;
+        }
+
+        .star-rating label {
+            color: #444;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .star-rating label:hover,
+        .star-rating label:hover~label,
+        .star-rating input:checked~label {
+            color: #ffd700;
+        }
+    </style>
+</head>
+
+<body style="background-color: #049bdc;">
+
+    <canvas id="ai-background" style="position: fixed; top: 0; left: 0; z-index: -2;"></canvas>
+    <div class="bg-overlay"></div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-cyber fixed-top">
+        <div class="container">
+            <a class="navbar-brand text-cyan fs-2 fw-bold font-cyber" href="index.html">CYBERTECH</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">หน้าแรก</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="Shop Gallery.html">ร้านค้า</a></li>
+                    <div id="nav-user-zone" class="d-flex align-items-center ms-lg-3"></div>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 120px; padding-bottom: 50px;">
+        <h2 class="text-white font-cyber mb-4 border-bottom border-secondary pb-3">
+            <i class="fas fa-microchip me-2 text-primary"></i>CATALOG V.300
+        </h2>
+        <div class="row g-4" id="shop-container">
+            <div class="text-center text-white py-5">Loading Database...</div>
+        </div>
+    </div>
+
+    <!-- 1. PRODUCT DETAIL & REVIEW MODAL -->
+    <div class="modal fade" id="productDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content" style="background: #111; border: 1px solid var(--primary);">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title text-cyan font-cyber">รายละเอียดสินค้า</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-5">
+                            <img id="modal-img" src="" class="w-100 rounded border border-secondary mb-3">
+                        </div>
+                        <div class="col-md-7">
+                            <span id="modal-category"
+                                class="badge bg-dark border border-secondary text-secondary mb-2">CATEGORY</span>
+                            <h3 id="modal-name" class="text-white font-cyber mb-2"></h3>
+                            <h2 class="text-cyan font-cyber mb-3"><span id="modal-price"></span> ฿</h2>
+                            <p id="modal-detail" class="text-secondary small mb-4"></p>
+
+                            <div
+                                class="d-flex align-items-center justify-content-between mb-3 p-2 border border-secondary rounded bg-dark">
+                                <span class="text-white small ms-2">จำนวน:</span>
+                                <div class="d-flex align-items-center">
+                                    <button class="btn btn-sm btn-link text-white text-decoration-none"
+                                        onclick="ShopSystem.adjustQty(-1)"><i class="fas fa-minus"></i></button>
+                                    <span id="modal-qty" class="mx-3 text-white fw-bold">1</span>
+                                    <button class="btn btn-sm btn-link text-white text-decoration-none"
+                                        onclick="ShopSystem.adjustQty(1)"><i class="fas fa-plus"></i></button>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary w-100 font-cyber"
+                                onclick="ShopSystem.addToCartFromModal()">ADD TO CART</button>
+
+                            <!-- Reviews -->
+                            <div class="mt-4 pt-3 border-top border-secondary">
+                                <h6 class="text-white mb-2">รีวิวสินค้า</h6>
+                                <div class="bg-dark p-2 rounded mb-2">
+                                    <div class="star-rating mb-2">
+                                        <input type="radio" id="star5" name="rating" value="5"><label
+                                            for="star5">★</label>
+                                        <input type="radio" id="star4" name="rating" value="4"><label
+                                            for="star4">★</label>
+                                        <input type="radio" id="star3" name="rating" value="3"><label
+                                            for="star3">★</label>
+                                        <input type="radio" id="star2" name="rating" value="2"><label
+                                            for="star2">★</label>
+                                        <input type="radio" id="star1" name="rating" value="1"><label
+                                            for="star1">★</label>
+                                    </div>
+                                    <textarea id="review-text"
+                                        class="form-control bg-black text-white border-secondary mb-2" rows="2"
+                                        placeholder="ความคิดเห็น..."></textarea>
+                                    <button id="btn-submit-review" class="btn btn-sm btn-info w-100">ส่งรีวิว</button>
+                                </div>
+                                <div id="modal-reviews-list" style="max-height: 150px; overflow-y: auto;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. CART & CHECKOUT MODAL -->
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content" style="background: #000000; border: 1px solid var(--secondary);">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title text-pink font-cyber">ตะกร้าสินค้า & ชำระเงิน</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <!-- รายการ -->
+                        <div class="col-lg-6 border-end border-secondary">
+                            <h6 class="text-muted small mb-3">ITEMS</h6>
+                            <div id="cart-items-list" style="max-height: 400px; overflow-y: auto;"></div>
+                            <div class="mt-3 pt-3 border-top border-secondary d-flex justify-content-between">
+                                <span class="text-secondary">ยอดรวม</span>
+                                <span class="text-cyan font-cyber fs-4 fw-bold"><span id="cart-total-price">0</span>
+                                    ฿</span>
+                            </div>
+                        </div>
+
+                        <!-- ข้อมูลจัดส่ง -->
+                        <div class="col-lg-6 ps-lg-4 mt-4 mt-lg-0">
+                            <form onsubmit="ShopSystem.checkout(event)">
+                                <h6 class="text-white font-cyber mb-3">ข้อมูลจัดส่ง (Shipping)</h6>
+                                <div class="row g-2 mb-2">
+                                    <div class="col-6">
+                                        <label class="text-secondary small mb-1">ชื่อ-นามสกุล *</label>
+                                        <input type="text" id="checkout-name"
+                                            class="form-control bg-dark text-white border-secondary" required>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="text-secondary small mb-1">เบอร์โทร *</label>
+                                        <input type="tel" id="checkout-phone"
+                                            class="form-control bg-dark text-white border-secondary" required>
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="text-secondary small mb-1">ที่อยู่จัดส่ง *</label>
+                                    <textarea id="checkout-address"
+                                        class="form-control bg-dark text-white border-secondary" rows="2"
+                                        required></textarea>
+                                </div>
+
+                                <h6 class="text-white font-cyber mb-3">ชำระเงิน (Payment)</h6>
+                                <div class="d-flex gap-2 mb-3">
+                                    <div class="w-50">
+                                        <input type="radio" class="btn-check" name="paymentMethod" id="pm-qr" value="qr"
+                                            checked onclick="ShopSystem.togglePayment('qr')">
+                                        <label class="btn btn-outline-info w-100" for="pm-qr">QR Scan</label>
+                                    </div>
+                                    <div class="w-50">
+                                        <input type="radio" class="btn-check" name="paymentMethod" id="pm-cod"
+                                            value="cod" onclick="ShopSystem.togglePayment('cod')">
+                                        <label class="btn btn-outline-warning w-100"
+                                            for="pm-cod">เก็บเงินปลายทาง</label>
+                                    </div>
+                                </div>
+
+                                <div id="qr-section" class="bg-black p-3 rounded border border-info mb-3 text-center">
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=0928198431"
+                                        class="bg-white p-2 rounded mb-2" width="100">
+                                    <div class="text-cyan fw-bold">092-819-8431</div>
+                                    <div class="text-white small mb-2">ยอดโอน: <span id="payment-total-display"
+                                            class="text-pink fw-bold">0</span> ฿</div>
+                                    <div class="input-group input-group-sm">
+                                        <input type="file" id="slip-file"
+                                            class="form-control bg-dark text-white border-secondary" accept="image/*">
+                                        <button type="button" id="btn-check-slip" class="btn btn-warning"
+                                            onclick="ShopSystem.checkSlip()">Check</button>
+                                    </div>
+                                    <div id="ai-status" class="mt-2 small"></div>
+                                </div>
+
+                                <button type="submit" class="btn btn-danger w-100 font-cyber py-3">CONFIRM
+                                    ORDER</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

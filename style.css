@@ -1,0 +1,386 @@
+/* ==========================================================================
+   CYBERTECH SYSTEM V.MAX (TITANIUM EDITION) - FULL STYLESHEET
+   Theme: Cyberpunk / Neon / Glassmorphism
+   Version: 5.0.0 (Full Unabridged)
+   ========================================================================== 
+*/
+
+/* --- 1. CORE VARIABLES & FONTS --- */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Prompt:wght@200;300;400;500;600&display=swap');
+
+:root {
+    /* Color Palette */
+    --primary: #00f2ff;        /* Neon Cyan */
+    --primary-dim: rgba(0, 242, 255, 0.15);
+    --primary-glow: rgba(0, 242, 255, 0.6);
+    
+    --secondary: #ff0055;      /* Neon Pink */
+    --secondary-dim: rgba(255, 0, 85, 0.15);
+    --secondary-glow: rgba(255, 0, 85, 0.6);
+    
+    --gold: #ffd700;           /* Luxury Gold */
+    --gold-dim: rgba(255, 215, 0, 0.2);
+    --gold-glow: rgba(255, 215, 0, 0.5);
+    
+    --success: #00ff9d;        /* Matrix Green */
+    --warning: #ffbf00;        /* Amber */
+    
+    --bg-dark: #050505;        /* Void Black */
+    --bg-panel: #0a0a0f;
+    --text-main: #e0e0e0;
+    --text-muted: #888888;
+
+    /* Glassmorphism Settings */
+    --glass-bg: rgba(20, 20, 30, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-blur: blur(12px);
+    
+    /* Animations */
+    --ease-out: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* --- 2. GLOBAL RESET & BASE STYLES --- */
+* { box-sizing: border-box; outline: none; }
+
+body {
+    font-family: 'Prompt', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    
+    /* Animated Grid Background */
+    background-image: 
+        linear-gradient(rgba(0, 242, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 242, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: bgScroll 120s linear infinite;
+}
+
+@keyframes bgScroll { 
+    from { background-position: 0 0; } 
+    to { background-position: 0 1000px; } 
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { 
+    background: linear-gradient(180deg, var(--secondary), var(--primary)); 
+    border-radius: 4px; 
+}
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+/* --- 3. TYPOGRAPHY UTILITIES --- */
+.font-cyber { font-family: 'Orbitron', sans-serif; letter-spacing: 1.5px; text-transform: uppercase; }
+.text-cyan { color: var(--primary) !important; text-shadow: 0 0 10px var(--primary-glow); }
+.text-pink { color: var(--secondary) !important; text-shadow: 0 0 10px var(--secondary-glow); }
+.text-gold { color: var(--gold) !important; text-shadow: 0 0 10px var(--gold-glow); }
+.text-shadow { text-shadow: 2px 2px 4px rgba(0,0,0,0.8); }
+
+/* --- 4. NAVIGATION BAR --- */
+.navbar-cyber {
+    background: rgba(5, 5, 8, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 15px 0;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.5);
+    transition: 0.3s;
+}
+
+.navbar-brand {
+    font-size: 1.8rem;
+    transition: 0.3s;
+}
+.navbar-brand:hover { transform: scale(1.05); }
+
+.nav-link {
+    color: var(--text-muted) !important;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    margin: 0 8px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--primary) !important;
+    text-shadow: 0 0 8px var(--primary);
+}
+
+.nav-link::after {
+    content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px;
+    background: var(--primary); transition: 0.3s; box-shadow: 0 0 10px var(--primary);
+}
+.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+/* --- 5. BUTTONS (NEON & GLASS) --- */
+.btn {
+    border-radius: 4px;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 1px;
+    transition: all 0.3s var(--ease-out);
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    border: none;
+}
+
+/* Primary Neon Button (Cyan) */
+.btn-neon, .btn-primary, .btn-outline-info {
+    background: rgba(0, 242, 255, 0.05);
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    box-shadow: 0 0 10px var(--primary-dim);
+}
+
+.btn-neon:hover, .btn-primary:hover, .btn-outline-info:hover {
+    background: var(--primary);
+    color: #000;
+    box-shadow: 0 0 30px var(--primary-glow);
+    transform: translateY(-3px);
+}
+
+/* Danger Neon Button (Pink) */
+.btn-neon-pink, .btn-danger, .btn-outline-danger {
+    background: rgba(255, 0, 85, 0.05);
+    border: 1px solid var(--secondary);
+    color: var(--secondary);
+    box-shadow: 0 0 10px var(--secondary-dim);
+}
+
+.btn-neon-pink:hover, .btn-danger:hover, .btn-outline-danger:hover {
+    background: var(--secondary);
+    color: #fff;
+    box-shadow: 0 0 30px var(--secondary-glow);
+    transform: translateY(-3px);
+}
+
+/* Icon Buttons (Circle) */
+.btn-icon-circle {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    background: transparent;
+    transition: 0.3s;
+}
+.btn-icon-circle:hover {
+    background: var(--primary); color: #000;
+    box-shadow: 0 0 15px var(--primary);
+    transform: rotate(90deg);
+}
+
+/* --- 6. CARDS & CONTAINERS (GLASSMORPHISM) --- */
+.cyber-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: all 0.4s var(--ease-out);
+    overflow: hidden;
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.cyber-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 15px 50px rgba(0, 242, 255, 0.15);
+    transform: translateY(-8px) scale(1.01);
+}
+
+/* Light Sweep Effect */
+.cyber-card::before {
+    content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent);
+    transform: skewX(-25deg); transition: 0.5s; pointer-events: none;
+}
+.cyber-card:hover::before { left: 150%; transition: 0.7s; }
+
+/* Product Image Wrapper */
+.card-img-wrapper {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    position: relative;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.card-img-wrapper img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.cyber-card:hover .card-img-wrapper img { transform: scale(1.15); }
+
+/* --- 7. FORMS & INPUTS --- */
+.form-control, .form-select {
+    background: rgba(0, 0, 0, 0.7) !important;
+    border: 1px solid #333;
+    color: #fff !important;
+    border-radius: 6px;
+    padding: 12px 15px;
+    font-family: 'Prompt', sans-serif;
+    transition: 0.3s;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 15px var(--primary-dim);
+    background: #000 !important;
+}
+
+.form-control::placeholder { color: #555; }
+
+/* --- 8. MODALS & POPUPS --- */
+.modal-content {
+    background: rgba(10, 12, 16, 0.98);
+    border: 1px solid var(--primary);
+    box-shadow: 0 0 50px rgba(0, 242, 255, 0.2);
+    backdrop-filter: blur(20px);
+    border-radius: 12px;
+}
+
+.modal-header {
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    background: linear-gradient(90deg, rgba(0,242,255,0.1), transparent);
+}
+
+.modal-footer { border-top: 1px solid rgba(255,255,255,0.1); }
+.btn-close-white { filter: invert(1) grayscale(100%) brightness(200%); }
+
+/* --- 9. AI CHAT WIDGET --- */
+#ai-chat-btn {
+    position: fixed;
+    bottom: 30px; left: 30px; /* Fixed Left Bottom */
+    width: 70px; height: 70px;
+    z-index: 9999;
+    transition: all 0.3s var(--ease-out);
+    background: linear-gradient(135deg, var(--secondary), #aa0033);
+    border: 2px solid rgba(255,255,255,0.8);
+    border-radius: 50%;
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; cursor: pointer;
+    box-shadow: 0 5px 25px rgba(255,0,85,0.5);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+#ai-chat-window {
+    position: fixed;
+    bottom: 110px; left: 30px;
+    width: 360px; height: 500px;
+    background: rgba(15, 15, 25, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--primary);
+    border-radius: 16px;
+    z-index: 9998;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.9);
+    display: none; /* Toggle via JS */
+    flex-direction: column;
+    overflow: hidden;
+    animation: slideInUp 0.4s ease-out;
+}
+
+@keyframes slideInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.chat-header {
+    background: linear-gradient(90deg, #1a1a2e, #16213e);
+    padding: 15px;
+    border-bottom: 1px solid var(--glass-border);
+    display: flex; justify-content: space-between; align-items: center;
+}
+
+.chat-body {
+    flex-grow: 1; padding: 15px; overflow-y: auto;
+    background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.msg-bubble {
+    padding: 12px 16px; border-radius: 12px; font-size: 0.9rem;
+    max-width: 80%; margin-bottom: 10px; position: relative; line-height: 1.5;
+}
+.ai-msg { align-self: flex-start; }
+.ai-msg .msg-bubble { background: #2a2a35; color: #ddd; border: 1px solid #444; border-bottom-left-radius: 2px; }
+.user-msg { align-self: flex-end; display: flex; justify-content: flex-end; width: 100%; }
+.user-msg .msg-bubble { background: linear-gradient(135deg, var(--primary), #0099aa); color: #000; border-bottom-right-radius: 2px; font-weight: 600; }
+
+/* Typing Indicator */
+.typing-indicator {
+    display: inline-block; padding: 5px 10px; background: #222; border-radius: 15px; margin-bottom: 10px;
+}
+.typing-indicator span {
+    display: inline-block; width: 5px; height: 5px; background: #aaa; border-radius: 50%; margin: 0 2px;
+    animation: typing 1s infinite;
+}
+.typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typing { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+/* --- 10. SPECIAL SECTIONS --- */
+/* Review Stars */
+.star-rating { display: inline-flex; flex-direction: row-reverse; }
+.star-rating label { font-size: 1.8rem; color: #444; cursor: pointer; transition: 0.2s; padding: 0 2px; }
+.star-rating label:hover, .star-rating label:hover ~ label, .star-rating input:checked ~ label { 
+    color: var(--gold); text-shadow: 0 0 15px var(--gold); 
+}
+.star-rating input { display: none; }
+
+/* Status Badges */
+.badge {
+    padding: 6px 10px; letter-spacing: 0.5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+.badge-cat { font-size: 0.7rem; background: rgba(255,255,255,0.1); border: 1px solid #555; color: #ccc; }
+
+/* Cart Item Rows */
+.cart-item-row {
+    transition: 0.3s; border-bottom: 1px solid #222;
+}
+.cart-item-row:hover { background: rgba(255,255,255,0.05); }
+
+/* Footer */
+footer {
+    background: #020202; border-top: 1px solid #1a1a1a;
+    position: relative; z-index: 10;
+}
+
+/* Helper: Pulse Animation */
+.pulse-anim { animation: pulse 2s infinite; }
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 242, 255, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(0, 242, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 242, 255, 0); }
+}
+
+/* Background Overlay */
+.bg-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1; background: radial-gradient(circle at center, transparent 0%, #000 90%);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .cyber-card { margin-bottom: 20px; }
+    h1.display-1 { font-size: 2.5rem; }
+    #ai-chat-window { width: 90%; left: 5%; right: 5%; bottom: 100px; }
+    .card-img-wrapper { height: 180px; }
+}

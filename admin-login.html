@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal | Restricted</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="d-flex align-items-center justify-content-center" style="min-height: 100vh; background: #000;">
+
+    <canvas id="ai-background" style="position: fixed; top: 0; left: 0; z-index: -2;"></canvas>
+    <div class="bg-overlay"></div>
+
+    <div class="cyber-card p-5" style="width: 100%; max-width: 400px; border: 1px solid #ff0055; box-shadow: 0 0 30px rgba(255, 0, 85, 0.2);">
+        <div class="text-center mb-4">
+            <h2 class="text-white font-cyber" style="text-shadow: 0 0 10px #ff0055;">SYSTEM CORE</h2>
+            <p class="text-secondary small letter-spacing-2">RESTRICTED AREA</p>
+        </div>
+        
+        <!-- แก้ไข: เรียกฟังก์ชัน adminLogin จาก script.js -->
+        <form onsubmit="AuthSystem.adminLogin(event)">
+            <div class="mb-3">
+                <label class="text-secondary small">ADMIN ID</label>
+                <!-- ID: a-user ต้องตรงกับใน script.js -->
+                <input type="text" id="a-user" class="form-control bg-dark text-white border-secondary" placeholder="admin" required>
+            </div>
+            <div class="mb-4">
+                <label class="text-secondary small">PASSWORD</label>
+                <!-- ID: a-pass ต้องตรงกับใน script.js -->
+                <input type="password" id="a-pass" class="form-control bg-dark text-white border-secondary" placeholder="admin1234" required>
+            </div>
+            <button type="submit" class="btn btn-danger w-100 fw-bold font-cyber" style="background: #ff0055; border: none;">
+                INITIALIZE
+            </button>
+        </form>
+
+        <div class="text-center mt-4 pt-3 border-top border-secondary">
+            <a href="login.html" class="text-secondary small text-decoration-none hover-white">
+                <i class="fas fa-arrow-left me-1"></i> User Login
+            </a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- สำคัญ: ต้องเรียก script.js ตัวใหม่ -->
+    <script src="script.js"></script>
+</body>
+</html>

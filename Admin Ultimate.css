@@ -1,0 +1,164 @@
+:root {
+    --neon-cyan: #00f2ff;
+    --neon-pink: #ff0055;
+    --neon-green: #39ff14;
+    --dark-bg: #050608;
+    --panel-bg: rgba(15, 18, 25, 0.95);
+    --border-color: rgba(0, 242, 255, 0.2);
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: #e0e0e0;
+    font-family: 'Prompt', sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+    background-image: radial-gradient(circle at 2px 2px, rgba(0, 242, 255, 0.05) 1px, transparent 0);
+    background-size: 40px 40px;
+}
+
+/* Typography */
+.font-cyber { font-family: 'Orbitron', sans-serif; letter-spacing: 2px; text-transform: uppercase; }
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+.text-cyan { color: var(--neon-cyan); }
+.text-pink { color: var(--neon-pink); }
+
+/* Sidebar */
+.sidebar {
+    width: 280px;
+    background: var(--panel-bg);
+    border-right: 1px solid var(--border-color);
+    height: 100vh;
+    position: fixed;
+    z-index: 1000;
+}
+
+.main-content {
+    margin-left: 280px;
+    padding: 30px;
+    min-height: 100vh;
+}
+
+/* Cards & Panels */
+.cyber-card {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: 0.3s;
+}
+
+.cyber-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 4px; height: 100%;
+    background: var(--neon-cyan);
+}
+
+.stat-box {
+    padding: 20px;
+    background: linear-gradient(90deg, rgba(0, 242, 255, 0.05) 0%, transparent 100%);
+}
+
+.stat-box.pink { border-left-color: var(--neon-pink); }
+.stat-box.pink::before { background: var(--neon-pink); }
+.stat-box.green { border-left-color: var(--neon-green); }
+.stat-box.green::before { background: var(--neon-green); }
+
+/* Navigation Icons & Links */
+.nav-link-admin {
+    padding: 18px 25px;
+    color: #777;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    transition: 0.3s;
+    border-left: 4px solid transparent;
+}
+
+.nav-link-admin i { width: 30px; font-size: 1.1rem; }
+
+.nav-link-admin:hover, .nav-link-admin.active {
+    background: rgba(0, 242, 255, 0.08);
+    color: var(--neon-cyan);
+    border-left-color: var(--neon-cyan);
+    text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+}
+
+/* Tables */
+.table-cyber {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}
+
+.table-cyber th {
+    color: var(--neon-cyan);
+    font-family: 'Orbitron';
+    font-size: 0.75rem;
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.table-cyber td {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 15px;
+    vertical-align: middle;
+    border-top: 1px solid rgba(255,255,255,0.02);
+    border-bottom: 1px solid rgba(255,255,255,0.02);
+}
+
+/* Buttons & Inputs */
+.btn-neon {
+    background: transparent;
+    border: 1px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    font-family: 'Orbitron';
+    padding: 10px 20px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    transition: 0.3s;
+}
+
+.btn-neon:hover {
+    background: var(--neon-cyan);
+    color: black;
+    box-shadow: 0 0 20px var(--neon-cyan);
+}
+
+.form-cyber {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--border-color);
+    color: white;
+    padding: 12px;
+}
+
+.form-cyber:focus {
+    background: rgba(0,0,0,0.6);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+    color: white;
+}
+
+/* Effects */
+.scanline {
+    width: 100%; height: 3px;
+    background: rgba(0, 242, 255, 0.05);
+    position: fixed; top: 0; z-index: 9999;
+    pointer-events: none;
+    animation: scan 6s linear infinite;
+}
+
+@keyframes scan { 0% { top: -5%; } 100% { top: 105%; } }
+
+.section-admin { display: none; }
+.section-admin.active { display: block; animation: slideUp 0.5s ease; }
+
+@keyframes slideUp { 
+    from { opacity: 0; transform: translateY(20px); } 
+    to { opacity: 1; transform: translateY(0); } 
+}
+
+.glow-green { box-shadow: 0 0 10px var(--neon-green); }

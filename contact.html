@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us | CyberTech</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Prompt:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #050505;
+        }
+
+        .text-shadow-md {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
+        }
+
+        .bg-glass-dark-solid {
+            background: rgba(15, 15, 15, 0.95);
+            border: 1px solid rgba(0, 242, 255, 0.3);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+            border-radius: 12px;
+        }
+
+        #user-display {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 242, 255, 0.1);
+            padding: 5px 15px;
+            border-radius: 50px;
+            border: 1px solid rgba(0, 242, 255, 0.3);
+            transition: 0.3s;
+        }
+
+        #user-display:hover {
+            background: rgba(0, 242, 255, 0.2);
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.4);
+        }
+
+        .user-avatar-nav {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid #00f2ff;
+            object-fit: cover;
+        }
+
+        .user-name-nav {
+            color: #00f2ff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Chatwidget CSS */
+        .chat-widget-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #00f2ff, #0066ff);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.5);
+            z-index: 1000;
+            animation: pulse-glow 2s infinite;
+        }
+
+        .chat-window {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 380px;
+            height: 500px;
+            background: #111;
+            border: 1px solid #00f2ff;
+            border-radius: 15px;
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+        }
+
+        .chat-header {
+            background: linear-gradient(90deg, #001f3f, #004080);
+            padding: 15px;
+            border-bottom: 1px solid #00f2ff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-body {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: #0a0a0a;
+        }
+
+        .chat-footer {
+            padding: 10px;
+            border-top: 1px solid #333;
+            background: #1a1a1a;
+            display: flex;
+            gap: 5px;
+        }
+
+        .chat-bubble {
+            padding: 10px 15px;
+            border-radius: 15px;
+            max-width: 85%;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .bot-msg {
+            background: #1a1a1a;
+            color: #fff;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+            border: 1px solid #00f2ff33;
+        }
+
+        .user-msg {
+            background: #00f2ff;
+            color: #000;
+            font-weight: 600;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+
+        /* Product Card in Chat */
+        .chat-product-card {
+            background: #000;
+            border: 1px solid #00f2ff;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 8px;
+            width: 100%;
+        }
+
+        .chat-product-img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-bottom: 1px solid #333;
+        }
+
+        .chat-product-info {
+            padding: 10px;
+        }
+
+        .chat-product-price {
+            color: #00f2ff;
+            font-weight: bold;
+            font-family: 'Orbitron';
+            font-size: 1rem;
+        }
+
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 242, 255, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(0, 242, 255, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 242, 255, 0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-overlay"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-cyber fixed-top">
+        <div class="container">
+            <a class="navbar-brand text-cyan fs-2 fw-bold text-shadow-md font-cyber" href="index.html">CYBERTECH</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-3">
+                    <li class="nav-item"><a class="nav-link fw-bold" href="index.html">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold" href="Shop Gallery.html">SHOP</a></li>
+                    <li class="nav-item"><a class="nav-link active fw-bold text-cyan" href="contact.html">CONTACT</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link fw-bold" href="Profile.html">TEAM</a></li>
+                    <li class="nav-item ms-lg-2 position-relative">
+                        <a id="login-link" class="btn btn-sm btn-outline-cyan px-3" href="login.html">LOGIN</a>
+                        <div id="user-display" class="d-none"></div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5 mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 text-center mb-5">
+                <h1 class="font-cyber text-cyan display-4 fw-bold text-shadow-md">CONTACT CENTER</h1>
+                <p class="text-white fs-5 fw-bold text-shadow-md">ศูนย์บริการลูกค้า / สถานที่ตั้ง</p>
+            </div>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-5">
+                <div class="bg-glass-dark-solid p-4 h-100">
+                    <h4 class="text-pink font-cyber mb-4 fw-bold text-shadow-md"><i
+                            class="fas fa-map-marker-alt me-2"></i>LOCATION</h4>
+                    <p class="text-white fw-bold fs-5 text-shadow-md">
+                        <i class="fas fa-university text-cyan me-2"></i> วิทยาลัยเทคนิคนครราชสีมา
+                    </p>
+                    <p class="text-white ms-4 mb-4 text-shadow-md" style="font-size: 1.1rem;">
+                        ถ.สุรนารี ต.ในเมือง อ.เมือง จ.นครราชสีมา 30000
+                    </p>
+                    <hr class="border-secondary">
+                    <h4 class="text-pink font-cyber mb-3 fw-bold text-shadow-md"><i
+                            class="fas fa-headset me-2"></i>ADMIN TEAM</h4>
+                    <ul class="list-unstyled text-white fs-5 fw-bold text-shadow-md" style="line-height: 2;">
+                        <li><i class="fas fa-user-secret text-cyan me-2"></i> นาย ธงธนู สวามิเดช (Manager)</li>
+                        <li><i class="fas fa-user-secret text-cyan me-2"></i> นาย ชัยวิทย์ สุพรรณนิคม(Support)</li>
+                        <li><i class="fas fa-phone text-warning me-2"></i> 092-819-8431</li>
+                        <li><i class="fab fa-line text-success me-2"></i> @CyberShopKorat</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-7">
+                <div class="bg-glass-dark-solid p-2 h-100">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3854.27158248235!2d102.08186367488044!3d14.977621985554622!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31194cbadf0a27bb%3A0xd547e6d207ebd350!2sNakhon%20Ratchasima%20Technical%20College!5e0!3m2!1sen!2sth!4v1770009138625!5m2!1sen!2sth"
+                        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chatbot Widget -->
+    <div class="chat-widget-btn" onclick="toggleChat()">
+        <i class="fas fa-robot"></i>
+    </div>
+
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <div class="d-flex align-items-center text-white">
+                <i class="fas fa-robot text-cyan me-2 fs-4"></i>
+                <div>
+                    <div class="fw-bold font-cyber">CYBER-AI</div>
+                    <small class="text-success" style="font-size: 0.7rem;">● Online</small>
+                </div>
+            </div>
+            <button class="btn btn-sm btn-outline-secondary border-0 text-white" onclick="toggleChat()"><i
+                    class="fas fa-times"></i></button>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="chat-bubble bot-msg">
+                สวัสดีครับ! ผมคือ Cyber-AI 🤖 ยินดีให้บริการครับ<br>คุณอยากให้ผมแนะนำ <b>"สินค้าหลักหมื่น"</b> หรือ
+                <b>"สินค้าหลักล้าน"</b> ดีครับ?
+            </div>
+        </div>
+        <div class="chat-footer">
+            <input type="text" id="chatInput" class="form-control bg-dark text-white border-secondary"
+                placeholder="พิมพ์ข้อความ..." onkeypress="handleEnter(event)">
+            <button class="btn btn-primary" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="script.js"></script>
+
+    <script>
+        function toggleChat() {
+            const chatWindow = document.getElementById('chatWindow');
+            chatWindow.style.display = (chatWindow.style.display === 'flex') ? 'none' : 'flex';
+            if (chatWindow.style.display === 'flex') document.getElementById('chatInput').focus();
+        }
+
+        function handleEnter(e) { if (e.key === 'Enter') sendMessage(); }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (message === "") return;
+            addMessage(message, 'user-msg');
+            input.value = '';
+
+            setTimeout(() => {
+                const responseHtml = getAIResponse(message);
+                addMessage(responseHtml, 'bot-msg');
+            }, 600);
+        }
+
+        function addMessage(text, className) {
+            const chatBody = document.getElementById('chatBody');
+            const div = document.createElement('div');
+            div.className = `chat-bubble ${className}`;
+            div.innerHTML = text;
+            chatBody.appendChild(div);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function createProductCard(name, price, img, desc) {
+            return `
+                <div class="chat-product-card">
+                    <img src="${img}" class="chat-product-img" alt="${name}" onerror="this.src='https://via.placeholder.com/500x300?text=CyberTech+Image'">
+                    <div class="chat-product-info">
+                        <div class="text-cyan fw-bold">${name}</div>
+                        <div class="chat-product-price">฿${price.toLocaleString()}</div>
+                        <small class="text-white-50">${desc}</small>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getAIResponse(msg) {
+            const lowMsg = msg.toLowerCase();
+
+            // กรณีแนะนำสินค้าหลักล้าน (Premium / S-Rank)
+            if (lowMsg.includes('แนะนำ') && (lowMsg.includes('ล้าน') || lowMsg.includes('premium'))) {
+                let html = "นี่คือสินค้า <b>ระดับ High-End (หลักล้าน)</b> ที่น่าสนใจครับ: <br>";
+                html += createProductCard(
+                    "Battle Droid MK.II",
+                    3500000,
+                    "https://images.unsplash.com/photo-1612486938953-6250787e3518?auto=format&fit=crop&w=500&q=80",
+                    "Security Class S: หุ่นยนต์รักษาความปลอดภัยระดับสูง ติดตั้งเกราะกันกระสุน"
+                );
+                html += createProductCard(
+                    "Cyber-Limo Prototype",
+                    12000000,
+                    "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=500&q=80",
+                    "ยานยนต์หรูระบบ AI อัจฉริยะ พร้อมระบบพรางตัวสมบูรณ์แบบ"
+                );
+                html += createProductCard(
+                    "Nexus Core Server",
+                    5500000,
+                    "https://images.unsplash.com/photo-1558494949-ef010cbdcc51?auto=format&fit=crop&w=500&q=80",
+                    "เซิร์ฟเวอร์ประมวลผล Quantum ความเร็วแสง สำหรับองค์กรขนาดใหญ่"
+                );
+                return html;
+            }
+
+            // กรณีแนะนำสินค้าหลักพัน (Entry / Basic)
+            if (lowMsg.includes('แนะนำ') && (lowMsg.includes('พัน') || lowMsg.includes('ย่อมเยา'))) {
+                let html = "นี่คือสินค้า <b>ราคาย่อมเยา (หลักพัน)</b> ที่ยอดนิยมครับ: <br>";
+                html += createProductCard(
+                    "Neural Link V.1",
+                    4500,
+                    "https://images.unsplash.com/photo-1544006659-f0b21f04cb1d?auto=format&fit=crop&w=500&q=80",
+                    "อุปกรณ์เชื่อมต่อประสาทรุ่นมาตรฐาน ใช้ง่ายและปลอดภัย"
+                );
+                html += createProductCard(
+                    "Cyber-Key Mini",
+                    1200,
+                    "https://images.unsplash.com/photo-1563770660941-20978e870e26?auto=format&fit=crop&w=500&q=80",
+                    "USB ถอดรหัสขนาดพกพา ป้องกันการเจาะระบบเบื้องต้น"
+                );
+                html += createProductCard(
+                    "AR Lens Lite",
+                    8900,
+                    "https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=500&q=80",
+                    "เลนส์แว่นตาอัจฉริยะ แสดงผลข้อมูลแบบเรียลไทม์"
+                );
+                return html;
+            }
+
+            if (lowMsg.includes('สวัสดี') || lowMsg.includes('hi')) return "สวัสดีครับ ยินดีต้อนรับสู่ CyberTech! สนใจสินค้าตัวไหนเป็นพิเศษไหมครับ?";
+            if (lowMsg.includes('ราคา')) return "สินค้าของเรามีหลากหลายช่วงราคาครับ ลองถามผมว่า 'แนะนำสินค้าหลักล้าน' หรือ 'แนะนำสินค้าหลักพัน' สิครับ";
+            if (lowMsg.includes('ติดต่อ') || lowMsg.includes('เบอร์')) return "คุณสามารถติดต่อทีมงานได้ที่เบอร์ 092-819-8431 หรือไลน์ @CyberShopKorat ครับ";
+            if (lowMsg.includes('ผู้จัดทำ')) return "เว็บไซต์นี้จัดทำโดย คุณธงธนู  สวามิเดช และ คุณชัยวิทย์ สุพรรณนิคม นักศึกษา IT วิทยาลัยเทคนิคนครราชสีมาครับ";
+
+            return "ขออภัยครับ ผมอาจจะยังไม่เข้าใจ ลองถามเรื่อง <b>'แนะนำสินค้า'</b> หรือ <b>'ช่องทางติดต่อ'</b> ดูนะครับ 🤖";
+        }
+    </script>
+</body>
+
+</html>

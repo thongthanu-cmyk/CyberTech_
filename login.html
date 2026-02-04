@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | CyberTech</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="d-flex align-items-center justify-content-center" style="min-height: 100vh;">
+
+    <div class="bg-overlay"></div>
+
+    <div class="cyber-card p-4" style="width: 100%; max-width: 450px;">
+        <h2 class="text-center text-cyan font-cyber mb-4">SYSTEM ACCESS</h2>
+        
+        <ul class="nav nav-tabs border-bottom-0 mb-3" id="authTab" role="tablist">
+            <li class="nav-item w-50" role="presentation">
+                <button class="nav-link active w-100" id="login-tab" data-bs-toggle="tab" data-bs-target="#login" type="button">LOGIN</button>
+            </li>
+            <li class="nav-item w-50" role="presentation">
+                <button class="nav-link w-100" id="register-tab" data-bs-toggle="tab" data-bs-target="#register" type="button">REGISTER</button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+            <!-- Login Form -->
+            <div class="tab-pane fade show active" id="login">
+                <form onsubmit="AuthSystem.login(event)">
+                    <div class="mb-3">
+                        <label class="text-secondary small">USERNAME</label>
+                        <input type="text" id="login-username" class="form-control bg-dark text-white border-secondary" placeholder="Enter username" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="text-secondary small">PASSWORD</label>
+                        <input type="password" id="login-password" class="form-control bg-dark text-white border-secondary" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 fw-bold py-2 font-cyber" style="background: var(--primary); border: none; color: #000;">
+                        ACCESS SYSTEM
+                    </button>
+                </form>
+            </div>
+
+            <!-- Register Form -->
+            <div class="tab-pane fade" id="register">
+                <form onsubmit="AuthSystem.register(event)">
+                    <div class="mb-3">
+                        <label class="text-secondary small">FULL NAME</label>
+                        <input type="text" id="r-name" class="form-control bg-dark text-white border-secondary" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-secondary small">USERNAME</label>
+                        <input type="text" id="r-user" class="form-control bg-dark text-white border-secondary" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="text-secondary small">PASSWORD</label>
+                        <input type="password" id="r-pass" class="form-control bg-dark text-white border-secondary" required>
+                    </div>
+                    <button type="submit" class="btn btn-outline-info w-100 fw-bold py-2 font-cyber">CREATE ACCOUNT</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="index.html" class="text-secondary small text-decoration-none hover-white">Back to Home</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="script.js"></script>
+</body>
+</html>
